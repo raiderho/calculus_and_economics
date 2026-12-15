@@ -947,7 +947,8 @@
     const [initial] = draw(8);
     figure.innerHTML = '<div class="diagram static-diagram"><svg viewBox="0 0 520 312" role="img" aria-label="'+title+'">'+
       initial+'</svg></div><figcaption><span class="figno">試一試</span> 從 8 出發，沿紅色切線走到橫軸。兩圖的綠色虛線都標出 √101。把起點移近這條線，哪一個交點趕得比較快？</figcaption>';
-    anchor.nextElementSibling.after(figure);
+    const equation = anchor.nextElementSibling.nextElementSibling;
+    (equation?.classList.contains('equation') ? equation : anchor.nextElementSibling).after(figure);
     add(plate, {title,label:'起點 x',min:7.5,max:13,step:.05,initial:8,draw});
   }
 }
@@ -1593,6 +1594,7 @@
     previous=width;
     for(const el of main.querySelectorAll('.wide-inline'))el.replaceWith(...el.childNodes);
     for(const math of main.querySelectorAll('.web-unit math[display="inline"]')){
+      if(math.closest('nav'))continue;
       const line=math.closest('li,td,p,figcaption,h3,h4');
       if(!line||line.closest('table'))continue;
       if(math.getBoundingClientRect().width>line.clientWidth-4){
@@ -1601,6 +1603,24 @@
       }
     }
   }
-  document.fonts.ready.then(()=>fit(true));
+  function positionContents(){
+    const rail=document.querySelector('.rail');
+    if(!rail?.clientWidth)return;
+    let key=location.hash.slice(1);
+    try{key=decodeURIComponent(key)}catch{/* Keep an incomplete URL fragment literal. */}
+    const current=rail.querySelector('[aria-current="page"]');
+    if(!current)return;
+    const target=[...rail.querySelectorAll('details[open] .toc-topics li>a')].find(a=>a.getAttribute('href')==='#'+key);
+    rail.querySelector('[aria-current="location"]')?.removeAttribute('aria-current');
+    if(target){
+      target.setAttribute('aria-current','location');
+      const group=target.closest('details');
+      if(group?.closest('.toc-topics'))group.open=true;
+    }
+    const top=(target||current).getBoundingClientRect().top-rail.getBoundingClientRect().top;
+    rail.scrollTop+=top-Math.min(rail.clientHeight*.24,150);
+  }
+  document.fonts.ready.then(()=>{fit(true);positionContents()});
+  window.addEventListener('hashchange',positionContents);
   new ResizeObserver(()=>fit()).observe(main);
 })();
