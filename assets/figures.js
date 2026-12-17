@@ -82,7 +82,7 @@
       }
     },
     restaurant: {
-      title:'最適供餐量與開店決策',caption:'藍線表示自行營業比出租多賺多少。虛線標出兩種收入相等的水平。改變租場收入時，最高點只會上下移動。它的橫座標告訴你做多少，縱座標告訴你要不要做。',control:'替代用途的淨額 F（萬元）',min:0,max:18,step:.25,value:10,
+      title:'最適供餐量與開店決策',caption:'藍線表示自行營業比出租多賺多少。虛線標出兩種做法的淨收益相等的水平。改變租場收入時，最高點只會上下移動。它的橫座標告訴你做多少，縱座標告訴你要不要做。',control:'替代用途的淨額 F（萬元）',min:0,max:18,step:.25,value:10,
       draw(f) {
         const p=plane('rest',[0,5],[-20,15],[0,1,2,3,4,5],[-20,-10,0,10],'Meals x (hundreds)','Relative profit (10,000s)');
         const net=x=>-(x**3)+6*x*x-5*x-f, best=2+Math.sqrt(21)/3, peak=net(best);
@@ -170,10 +170,10 @@
       }
     },
     'limit-paths': {
-      title:'沿直線趨近原點都得到零，沿拋物線呢？',control:'路徑參數 m',min:-2,max:2,step:0.05,value:1,
+      title:'沿直線趨近原點都得到 0，沿拋物線呢？',control:'路徑參數 m',min:-2,max:2,step:0.05,value:1,
       caption(m) {
-        if (m===0) return '兩條路都化成 y = 0，藍色實線與紅色虛線重合。只要還沒到原點，函數值都是零，空圈標出的共同極限也是零。';
-        return '橫軸是趨向零的 x。沿直線 y = mx，藍色實線趨近零。沿拋物線 y = mx²，紅色虛線始終停在同一個高度。空圈標出兩條路各自的極限。';
+        if (m===0) return '兩條路都化成 y = 0，藍色實線與紅色虛線重合。只要還沒到原點，函數值都是 0，空圈標出的共同極限也是 0。';
+        return '橫軸是趨向 0 的 x。沿直線 y = mx，藍色實線趨近 0。沿拋物線 y = mx²，紅色虛線始終停在同一個高度。空圈標出兩條路各自的極限。';
       },
       draw(m) {
         const p=plane('lim',[-1,1],[-.6,.7],[-1,-.5,0,.5,1],[-.5,0,.5],'x','Value along path');
@@ -580,7 +580,7 @@
         +label([305,100],'Latitude','start',gray,17)+label([305,130],(degrees-15)+'° to '+(degrees+15)+'°','start')
         +label([305,179],'Longitude','start',gray,17)+label([305,209],'30° to 60°','start')
         +bottom(260,'ΔA / R² = '+fmt(area,4),blue),
-        '這塊球面跨三十度經度與三十度緯度。其面積為半徑平方的 '+fmt(area,4)+' 倍。'+(degrees===75?'上緣縮成北極一點，到球心仍是同一個半徑。':'往北移時，緯線縮短，四角到球心的距離仍是同一個半徑。')];
+        '這塊球面跨 30 度經度與 30 度緯度。其面積為半徑平方的 '+fmt(area,4)+' 倍。'+(degrees===75?'上緣縮成北極一點，到球心仍是同一個半徑。':'往北移時，緯線縮短，四角到球心的距離仍是同一個半徑。')];
     }
   });
 
@@ -639,7 +639,7 @@
         inset+=line([352,162],[483,162],'#a16b45')+dot([418,162],ink)
           +label([418,208],'h = 0')+label([418,240],'R = 0');
       }
-      const desc=h===0?'兩個上限重合，增量為零。此時差商沒有定義，左右極限都是 f(x) = '+fmt(y,4)+'。':
+      const desc=h===0?'兩個上限重合，增量為 0。此時差商沒有定義，左右極限都是 f(x) = '+fmt(y,4)+'。':
         (h<0?'上限往左，扣去窄帶。':'上限往右，加上窄帶。')+'面積增量 ΔA ≈ '+fmt(increment,5)+'，矩形估計 f(x)h = '+fmt(y*h,6)+'。窄帶的平均高度 ΔA/h ≈ '+fmt(y+error/h,5)+'，比 f(x) = '+fmt(y,4)+(h<0?' 低約 ':' 高約 ')+fmt(Math.abs(error/h),5)+'。';
       return [heading(174,'x = 4.6')+p.draw(g)+inset+bottom(178,'ΔA = f(x)h + R'),desc];
     }
@@ -911,7 +911,7 @@
       const end=val===undefined?9:val;
       g+=line(p.pt(x,0),p.pt(x,end),green,'3 5',1.5);
       if(val!==undefined)g+=dot(p.pt(x,val),green);
-      return [p.draw(g)+marks,'x = '+n(x)+(val===undefined?' 不在定義域裡，這裡讀不到函數值。':' 時，函數值是 '+val+'。每段內部的導數都是零，三段的高度卻不同。')];
+      return [p.draw(g)+marks,'x = '+n(x)+(val===undefined?' 不在定義域裡，這裡讀不到函數值。':' 時，函數值是 '+val+'。每段內部的導數都是 0，三段的高度卻不同。')];
     }
   });
 }
@@ -1013,7 +1013,7 @@
       return [s.mesh(onGraph((x,y)=>x+y),[-1.5,1.5],[-1.5,1.5],red,4)
         +s.trace(t=>[t,t,-t],-1.5,1.5,ink,true)+arrow(O,s.pt([x,y,x+y]),green)+dot(O,ink)
         +keys(['E₁',red],['normal L',ink,true],['tangent',green]),
-        '平面內的向量 ('+fmt(x,2)+', '+fmt(y,2)+', '+fmt(x+y,2)+') 對應 z = x + y。無論轉向哪裡，它與法向量 (1, 1, −1) 的內積都等於零。'];
+        '平面內的向量 ('+fmt(x,2)+', '+fmt(y,2)+', '+fmt(x+y,2)+') 對應 z = x + y。無論轉向哪裡，它與法向量 (1, 1, −1) 的內積都等於 0。'];
     }});
   add('translated-planes',{title:'沿黑色法線平移紅色平面',label:'平面截距 c',min:0,max:5,step:.05,initial:5,
     draw(c){
@@ -1035,7 +1035,7 @@
       const r=Math.sqrt(z);
       return [g+ringAt(s,r,z,blue)+line(s.pt([0,0,z]),s.pt([r,0,z]),blue)+dot(s.pt([r,0,z]),blue)
         +keys(['z = x² + y²',red],['level circle',blue])+label([329,196],'r = '+fmt(r,2),'start',blue,19),
-        '在高度 '+fmt(z)+' 水平切開，圓的半徑是 √z = '+fmt(r)+'。高度為零時，截面縮成原點。'];
+        '在高度 '+fmt(z)+' 水平切開，圓的半徑是 √z = '+fmt(r)+'。高度為 0 時，截面縮成原點。'];
     }});
   add('limit-surface-paths',{title:'讓兩條路同時走向原點',label:'路徑的橫座標 x',min:-.95,max:0,step:.01,initial:-.26,
     draw(x){
@@ -1068,7 +1068,7 @@
         +s.trace(t=>tangent(t,-t),-h,h,red,true)+s.trace(trace,-h,h,blue)+line(gapAt,top,green,false,2.6)
         +dot(s.pt([0,0,0]),ink)+keys(['surface',blue],['tangent plane',red,true])
         +key(329,179,'corner gap',green)+label([329,231],'P = (1, 1, 2)','start',ink,18),
-        '以 P 為中心，讓 x、y 各變動至多 '+fmt(h)+'。方塊四角的曲面比切平面高 2h² = '+fmt(2*h*h,4)+'，中心的高度差始終為零。'];
+        '以 P 為中心，讓 x、y 各變動至多 '+fmt(h)+'。方塊四角的曲面比切平面高 2h² = '+fmt(2*h*h,4)+'，中心的高度差始終為 0。'];
     }});
   const corner = (p,x,y,h,dz,col) =>
     path([p.pt(x,y),p.pt(x+h,y),p.pt(x+h,y+dz)],gray,'none','3 4',1.5)
@@ -1116,7 +1116,7 @@
       return [key(49,26,'surface',blue)+key(202,26,'tangent',red,true)+key(370,26,'gap',green)
         +p.draw(p.plot(F,blue)+p.plot(L,red,true)+line(p.pt(t,L(t)),p.pt(t,F(t)),green,false,4)
           +mark(p,0,2,ink)+mark(p,t,F(t),blue)+dot(p.pt(t,L(t)),red,true)),
-        '高度差 t² = '+fmt(t*t,4)+'。'+(t===0?'此時兩點重合；誤差與距離的比值在 t 趨零時也趨零。':'除以水平距離 |t|，得到 '+fmt(Math.abs(t))+'。')];
+        '高度差 t² = '+fmt(t*t,4)+'。'+(t===0?'此時兩點重合；誤差與距離的比值在 t 趨 0 時也趨 0。':'除以水平距離 |t|，得到 '+fmt(Math.abs(t))+'。')];
     }});
 
   add('slope-direction',{title:'轉動行進方向，讀出起始坡度',label:'方向向量的角度（度）',min:-180,max:180,step:1,initial:-90,
@@ -1136,7 +1136,7 @@
         g+=line(p.pt(a,b),p.pt(.72*a,.72*b),paleGreen,false,2.4);
       return [p.draw(g+arrow(p.pt(x,y),p.pt(.6*x,.6*y),green)+mark(p,x,y,ink)+mark(p,0,0,red))
         +keys(['gradient',green])+label([329,145],'z = 4 − 0.2r²','start',ink,18),
-        '此處高度是 '+fmt(4-.2*r*r)+'。上坡箭頭指向山頂，梯度長度是 0.4r = '+fmt(.4*r)+'；到頂時梯度為零。'];
+        '此處高度是 '+fmt(4-.2*r*r)+'。上坡箭頭指向山頂，梯度長度是 0.4r = '+fmt(.4*r)+'；到頂時梯度為 0。'];
     }});
   add('gradient-valleys',{title:'從兩側的起點沿負梯度下坡',label:'沿下坡路線前進的比例',min:0,max:1,step:.01,initial:.35,
     draw(v){
@@ -1188,8 +1188,8 @@
         +dot(base,ink)+dot(end,ink,true)
         +key(320,64,'surface path',blue)+key(320,110,'tangent plane',red)
         +key(320,156,'tangent',green)+key(320,202,'chord PB',ink,'4 4'),
-        t===0?'B 與 P 重合，弦的方向只能取極限。切向量 (0.55, −0.15, 0.8) 與法向量 (−2, −2, 1) 的內積為零。':
-          'B 的水平位移是 ('+fmt(.55*t)+', '+fmt(-.15*t)+')。弦位移除以 t 後，與法向量的內積是 '+fmt(.325*t,4)+'；縮短弦，這個數趨近零。'];
+        t===0?'B 與 P 重合，弦的方向只能取極限。切向量 (0.55, −0.15, 0.8) 與法向量 (−2, −2, 1) 的內積為 0。':
+          'B 的水平位移是 ('+fmt(.55*t)+', '+fmt(-.15*t)+')。弦位移除以 t 後，與法向量的內積是 '+fmt(.325*t,4)+'；縮短弦，這個數趨近 0。'];
     }});
 
   add('gradient-two-views',{title:'從零等高線沿最陡方向出發',label:'沿單位梯度方向走的距離 t',min:-.7,max:.9,step:.02,initial:0,
@@ -1231,7 +1231,7 @@
       if(stage) g+=s.mesh(onGraph((x,y)=>stage===1?1:1-sq(x+y)/2),[-1.25,1.25],[-1.25,1.25],stage===1?red:green,5,stage===1);
       return ['<g transform="translate(0 15)">'+g+s.trace(t=>[t,-t,1],-1.25,1.25,ink)+dot(s.pt([0,0,1]),ink)+'</g>'
         +keys(['cos(x + y)',blue],['first order',red,true],['second order',green],['y = −x',ink]),
-        ['原曲面在黑線 y = −x 上處處等於 1。','展開點的梯度為零，紅色的一階近似是水平面 z = 1。','綠色二階曲面向下彎。在黑線 y = −x 上，兩種近似和原曲面都等於 1。'][stage]];
+        ['原曲面在黑線 y = −x 上處處等於 1。','展開點的梯度為 0，紅色的一階近似是水平面 z = 1。','綠色二階曲面向下彎。在黑線 y = −x 上，兩種近似和原曲面都等於 1。'][stage]];
     }});
   add('cosine-section',{title:'沿截線比較兩階泰勒近似',label:'座標和 s = x + y',min:-2,max:2,step:.02,initial:1.5,
     draw(s){
@@ -1306,7 +1306,7 @@
       const active=x===1?arrow(A,p.pt(1,-.22),green)+arrow(A,p.pt(.77,0),red):'';
       return [p.draw(area+p.plot(top,blue)+line(p.pt(-.08,0),p.pt(1.25,0),ink)+arrow(P,tip,blue)+active+dot(P,ink))
         +key(314,84,'∇g₁',blue)+key(314,132,'∇g₂ at A',green)+key(314,180,'∇f at A',red),
-        '上緣的約束梯度是 ('+fmt(normal[0])+', 1)。'+(x===1?'在尖端 A，兩個約束梯度均為鉛直方向，線性組合無法抵消水平的目標梯度。':'向右靠近 A 時，藍箭頭的水平分量趨零，目標值 −x₁ 也繼續降低。')];
+        '上緣的約束梯度是 ('+fmt(normal[0])+', 1)。'+(x===1?'在尖端 A，兩個約束梯度均為鉛直方向，線性組合無法抵消水平的目標梯度。':'向右靠近 A 時，藍箭頭的水平分量趨 0，目標值 −x₁ 也繼續降低。')];
     }});
 }
 
